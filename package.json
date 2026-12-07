@@ -1,0 +1,24 @@
+{
+  "name": "@jacetools/monorepo",
+  "version": "1.0.0",
+  "description": "JaceTools monorepo - collection of utilities",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "tsc --build packages/*/tsconfig.json",
+    "copy-sorter": "npm run copy-sorter:build && node packages/copy-sorter/dist/bin/cli.js",
+    "copy-sorter:build": "npm run build -w packages/copy-sorter",
+    "copy-sorter:start": "node packages/copy-sorter/dist/bin/cli.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "ts-node": "^10.9.0",
+    "@types/node": "^20.10.0"
+  }
+}
+
